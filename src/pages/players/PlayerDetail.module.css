@@ -1,0 +1,247 @@
+.root { max-width: 900px; }
+
+.header { margin-bottom: 32px; animation: fadeUp 0.5s var(--ease-out) both; }
+.title { font-family: var(--font-display); font-size: clamp(2.2rem,5vw,3.5rem); font-weight: 300; letter-spacing: -0.02em; }
+.sub { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.06em; margin-top: 4px; }
+
+.sectionLabel {
+  font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 400; margin-bottom: 12px;
+}
+
+/* Rating */
+.ratingSection { margin-bottom: 40px; animation: fadeUp 0.5s var(--ease-out) 0.05s both; }
+
+.ratingGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.ratingCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  text-align: left;
+  transition: all 0.18s var(--ease);
+  cursor: pointer;
+}
+.ratingCard:hover { border-color: var(--border); box-shadow: var(--shadow-sm); }
+.ratingCardActive { border-color: var(--accent) !important; background: var(--accent-light) !important; }
+
+.ratingPos { width: 24px; font-size: 0.8rem; color: var(--text-muted); flex-shrink: 0; }
+.ratingName { flex: 1; font-size: 0.88rem; font-weight: 300; }
+.ratingBadges { display: flex; gap: 10px; font-size: 0.78rem; color: var(--text-secondary); }
+.ratingBadge { display: flex; align-items: center; gap: 4px; }
+.ratingPts { font-size: 0.9rem; font-weight: 500; color: var(--accent); min-width: 24px; text-align: right; }
+
+.otherPlayers { display: flex; flex-wrap: wrap; gap: 8px; }
+.otherBtn {
+  padding: 6px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 100px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  transition: all 0.18s;
+  cursor: pointer;
+}
+.otherBtn:hover { border-color: var(--border); color: var(--text-primary); }
+.otherBtnActive { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+/* Player details */
+.details { animation: fadeUp 0.4s var(--ease-out) both; }
+
+.playerHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+}
+
+.playerAvatar {
+  width: 52px; height: 52px;
+  background: var(--surface-3);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.playerName { font-family: var(--font-display); font-size: 1.6rem; font-weight: 300; }
+.playerRating { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+/* Stats grid */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.statCard {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  padding: 16px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statVal { font-family: var(--font-display); font-size: 1.8rem; font-weight: 300; color: var(--text-primary); }
+.statLbl { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.win .statVal, .statVal.win { color: var(--win); }
+.draw .statVal, .statVal.draw { color: var(--text-secondary); }
+.loss .statVal, .statVal.loss { color: var(--loss); }
+
+/* Blocks */
+.block {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.blockLabel {
+  font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 400; margin-bottom: 16px;
+}
+
+/* Season table */
+.seasonTable { display: flex; flex-direction: column; gap: 4px; }
+
+.seasonRow {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.85rem;
+}
+.seasonRow:last-child { border-bottom: none; }
+
+.seasonRowName { flex: 1; font-weight: 300; }
+.seasonMedal { font-size: 1rem; }
+.seasonRowPos { color: var(--text-muted); font-size: 0.8rem; min-width: 28px; }
+.seasonRowStat { color: var(--text-secondary); font-size: 0.82rem; min-width: 90px; }
+.seasonRowGoals { color: var(--text-secondary); font-size: 0.82rem; }
+
+/* H2H */
+.h2hSelect { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+
+.oppBtn {
+  padding: 5px 12px;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.oppBtn:hover { border-color: var(--border); color: var(--text-primary); }
+.oppBtnActive { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+
+.h2hResult { margin-top: 4px; }
+
+.h2hPlayers {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px;
+}
+.h2hPlayer { font-family: var(--font-display); font-size: 1.1rem; font-weight: 300; }
+.h2hVs { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.06em; }
+
+.h2hStats {
+  display: flex; gap: 16px;
+  margin-bottom: 16px;
+}
+
+.h2hStat {
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  padding: 12px 16px;
+  text-align: center;
+  flex: 1;
+}
+
+.h2hVal { display: block; font-family: var(--font-display); font-size: 1.6rem; font-weight: 300; }
+.h2hLbl { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+
+.h2hStat.win .h2hVal { color: var(--win); }
+.h2hStat.draw .h2hVal { color: var(--text-secondary); }
+.h2hStat.loss .h2hVal { color: var(--loss); }
+
+.h2hMatches { display: flex; flex-direction: column; gap: 4px; }
+
+.h2hMatch {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.83rem;
+}
+.h2hMatch:last-child { border-bottom: none; }
+
+.h2hSeason { color: var(--text-muted); font-size: 0.78rem; min-width: 60px; }
+.h2hScore { font-weight: 400; min-width: 40px; }
+.h2hBadge {
+  font-size: 0.72rem; letter-spacing: 0.06em;
+  padding: 2px 8px; border-radius: 100px;
+}
+.h2hBadge.win { background: rgba(122,158,138,0.12); color: var(--win); }
+.h2hBadge.draw { background: var(--surface-2); color: var(--text-muted); }
+.h2hBadge.loss { background: rgba(184,120,120,0.1); color: var(--loss); }
+.h2hScore.win { color: var(--win); }
+.h2hScore.draw { color: var(--text-secondary); }
+.h2hScore.loss { color: var(--loss); }
+
+@media (max-width: 700px) {
+  .statsGrid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ── Player Detail specific ── */
+.backBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: none;
+  padding: 6px 0;
+  margin-bottom: 20px;
+  transition: color 0.18s;
+}
+.backBtn:hover { color: var(--accent); }
+
+.playerSub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+.awardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.awardCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+}
+
+.bootIcon { font-size: 1.3rem; flex-shrink: 0; }
+
+.awardTitle { font-size: 0.84rem; font-weight: 400; color: var(--text-primary); }
+.awardSeason { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }

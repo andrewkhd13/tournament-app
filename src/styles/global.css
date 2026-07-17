@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@200;300;400;500&display=swap');
+
+:root {
+  /* Палитра из логотипа */
+  --bg:          #f2f2f0;
+  --surface:     #ffffff;
+  --surface-2:   #eceae7;
+  --surface-3:   #e2e4e8;
+  --border:      #d8d8d4;
+  --border-soft: #e8e8e4;
+
+  --grey-1:      #b0b3b8;   /* тёмно-серый */
+  --grey-2:      #c5c8cd;   /* средний */
+  --grey-3:      #d4d7dc;   /* светлый */
+  --blue-grey:   #b8c4cc;   /* серо-голубой из логотипа */
+  --blue-grey-2: #cdd6dd;
+
+  --text-primary:   #2a2a28;
+  --text-secondary: #6b6b68;
+  --text-muted:     #9b9b98;
+
+  /* Акцент — холодный угольный */
+  --accent:       #3d4147;
+  --accent-soft:  #565c64;
+  --accent-light: #eaebec;
+
+  /* Статусы */
+  --gold:   #c8a96e;
+  --silver: #9ba3ab;
+  --bronze: #b08060;
+  --win:    #7a9e8a;
+  --loss:   #b87878;
+  --draw:   #8a8a88;
+
+  /* Типографика */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Пространство */
+  --r-sm:  6px;
+  --r-md:  12px;
+  --r-lg:  20px;
+  --r-xl:  32px;
+
+  /* Тени */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.05);
+
+  /* Анимация */
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 2.2rem); }
+h3 { font-size: 1.3rem; }
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.2s var(--ease);
+}
+
+input, select, textarea {
+  font-family: var(--font-body);
+  font-weight: 300;
+  outline: none;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* Утилиты */
+.text-muted    { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.text-small    { font-size: 0.8rem; letter-spacing: 0.04em; }
+.text-label    { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-weight: 400; }
+.display       { font-family: var(--font-display); }
+
+/* Карточка */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Скроллбар */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* Анимации входа */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.fade-up { animation: fadeUp 0.5s var(--ease-out) both; }
+.fade-in { animation: fadeIn 0.4s var(--ease-out) both; }
+
+/* Глобальные мобильные правки */
+@media (max-width: 768px) {
+  h1 { font-size: clamp(1.8rem, 6vw, 2.5rem) !important; }
+  h2 { font-size: clamp(1.2rem, 4vw, 1.6rem) !important; }
+}

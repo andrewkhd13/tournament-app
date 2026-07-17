@@ -1,0 +1,207 @@
+.root { max-width: 1100px; display: flex; flex-direction: column; gap: 20px; }
+
+/* ── Горизонтальная карточка клуба ── */
+.clubCard {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--shadow-sm);
+  animation: fadeUp 0.5s var(--ease-out) both;
+}
+
+.clubKit {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.10));
+}
+
+.clubMain { flex: 1; min-width: 0; }
+
+.clubLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.clubName {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.clubStats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.clubStat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.clubStatVal {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.clubStatVal.win { color: var(--win); }
+.clubStatVal.loss { color: var(--loss); }
+
+.clubStatLbl {
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.clubStatDiv {
+  width: 1px;
+  height: 28px;
+  background: var(--border-soft);
+  flex-shrink: 0;
+}
+
+.clubLink {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  background: var(--accent-light);
+  color: var(--accent);
+  border-radius: var(--r-md);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.18s;
+}
+.clubLink:hover { background: var(--accent); color: white; }
+
+/* ── Нижний ряд ── */
+.bottomRow {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  animation: fadeUp 0.5s var(--ease-out) 0.08s both;
+}
+
+/* ── Карточка ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.cardLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cardLink {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  transition: color 0.18s;
+}
+.cardLink:hover { color: var(--accent); }
+
+.stageBadge {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.emptyText { font-size: 0.84rem; color: var(--text-muted); padding: 12px 0; }
+
+/* ── Таблица в карточке ── */
+.standHead {
+  display: grid;
+  grid-template-columns: 22px 1fr 26px 26px 26px 54px 40px;
+  gap: 6px; padding: 6px 4px;
+  font-size: 0.63rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted);
+}
+
+.standRow {
+  display: grid;
+  grid-template-columns: 22px 1fr 26px 26px 26px 54px 40px;
+  gap: 6px; padding: 7px 4px; font-size: 0.8rem; align-items: center;
+  border-bottom: 1px solid var(--border-soft);
+}
+.standRow:last-child { border-bottom: none; }
+
+.standPos { color: var(--text-muted); font-size: 0.74rem; }
+.standNameCell { display: flex; align-items: center; gap: 7px; overflow: hidden; }
+.standNameCell span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 300; }
+
+.win { color: var(--win); }
+.loss { color: var(--loss); }
+.goalsCell { color: var(--text-secondary); font-size: 0.76rem; }
+.pts { font-weight: 500; color: var(--accent); }
+
+.playoffHint { font-size: 0.84rem; color: var(--text-secondary); padding: 12px 0; }
+.playoffLink { color: var(--accent); }
+.finishedHint { font-size: 0.84rem; color: var(--text-muted); padding: 12px 0; }
+
+/* ── Рейтинг ── */
+.ratingList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 6px;
+  border-radius: var(--r-sm);
+  font-size: 0.82rem;
+  transition: background 0.15s;
+}
+.ratingRow:hover { background: var(--surface-2); }
+.ratingRowMe { background: var(--accent-light); }
+
+.ratingPos { width: 20px; font-size: 0.74rem; color: var(--text-muted); flex-shrink: 0; }
+.ratingName { flex: 1; font-weight: 300; }
+.ratingMedals { display: flex; gap: 6px; flex-shrink: 0; }
+.medalChip { display: flex; align-items: center; gap: 3px; font-size: 0.72rem; color: var(--text-secondary); }
+.ratingPts { font-weight: 500; color: var(--accent); min-width: 32px; text-align: right; font-size: 0.82rem; }
+
+@media (max-width: 800px) {
+  .bottomRow { grid-template-columns: 1fr; }
+  .clubStats { gap: 10px; }
+}
+
+@media (max-width: 768px) {
+  .clubCard { padding: 14px 16px; gap: 12px; }
+  .clubKit { width: 48px; height: 48px; }
+  .clubName { font-size: 1.2rem; margin-bottom: 6px; }
+  .clubStats { gap: 10px; }
+  .clubStatVal { font-size: 0.88rem; }
+  .bottomRow { grid-template-columns: 1fr; gap: 14px; }
+  .clubLink { padding: 6px 12px; font-size: 0.76rem; }
+}

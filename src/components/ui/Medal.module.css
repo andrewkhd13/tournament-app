@@ -1,0 +1,26 @@
+.medal {
+  display: inline-block;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+
+.sm { width: 8px; height: 8px; }
+.md { width: 11px; height: 11px; }
+.lg { width: 16px; height: 16px; }
+
+.gold {
+  background: var(--gold);
+  box-shadow: 0 0 0 2px rgba(200, 169, 110, 0.18);
+}
+
+.silver {
+  background: var(--silver);
+  box-shadow: 0 0 0 2px rgba(155, 163, 171, 0.18);
+}
+
+.bronze {
+  background: var(--bronze);
+  box-shadow: 0 0 0 2px rgba(176, 128, 96, 0.18);
+}
